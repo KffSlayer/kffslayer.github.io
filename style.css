@@ -1,0 +1,175 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+@font-face {
+    font-family: "OptimusPrinceps";
+    src: url("./fonts/OptimusPrinceps.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    /* Fundo */
+    --bg-top: #456368;
+    --bg-mid: #263f43;
+    --bg-bottom: #172321;
+
+    /* Texto */
+    --text-logo: #f5f1ed;
+    --text-link: #f0ffff;
+    --text-link-hover: #ffffff;
+
+    /* Botões */
+    --btn-from: #36575b;
+    --btn-to: #203a3c;
+    --btn-hover-from: #638f91;
+    --btn-hover-to: #36575b;
+    --btn-border: rgba(168, 213, 209, 0.65);
+    --btn-border-hover: #d0ffff;
+    --btn-glow: rgba(168, 213, 209, 0.12);
+    --btn-glow-hover: rgba(168, 213, 209, 0.3);
+
+    /* Efeitos */
+    --glow-red: rgba(150, 20, 20, 1);
+
+    /* Ícones */
+    --icon-github: #ffffff;
+    --icon-youtube: #ff5555;
+    --icon-instagram: #e4405f;
+
+    /* Fontes */
+    --font-logo: "OptimusPrinceps", serif;
+    --font-links: "Montserrat", sans-serif;
+
+    /* Distância extra entre o logo e os links (aumente para descer, diminua para subir) */
+    --links-offset: 2rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse at 50% 0%, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 1rem 2rem;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    margin: 3.4rem;
+
+    font-family: var(--font-logo);
+    font-size: 10rem;
+    font-weight: 500;
+    font-variant: small-caps;
+    letter-spacing: -1.9px;
+    text-align: center;
+
+    color: var(--text-logo);
+    text-shadow:
+        0 0 60px var(--glow-red),
+        0 0 10px var(--glow-red),
+        3px 5px 9px rgba(0, 0, 0, 1);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3.3rem;
+    margin-top: var(--links-offset);
+    list-style: none;
+
+    font-family: var(--font-links);
+    font-size: 2.55rem;
+    font-weight: 700;
+}
+
+.links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20.5rem;
+    padding: 1.9rem 2.8rem;
+
+    color: var(--text-link);
+    text-decoration: none;
+
+    background: linear-gradient(135deg, var(--btn-from), var(--btn-to));
+    border: 1px solid var(--btn-border);
+    border-radius: 18px;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.35),
+        0 0 15px var(--btn-glow);
+
+    transition: all 0.3s ease;
+}
+
+.links a:hover {
+    color: var(--text-link-hover);
+    background: linear-gradient(135deg, var(--btn-hover-from), var(--btn-hover-to));
+    border-color: var(--btn-border-hover);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.4),
+        0 0 25px var(--btn-glow-hover);
+    transform: translateY(-6px) scale(1.04);
+}
+
+.links i {
+    margin-right: 0.7rem;
+    font-size: 2.5rem;
+}
+
+.fa-github {
+    color: var(--icon-github);
+}
+
+.fa-youtube {
+    color: var(--icon-youtube);
+}
+
+.fa-instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@media (max-width: 600px) {
+    .logo {
+        margin: 2rem 1rem;
+        font-size: 3.5rem;
+    }
+
+    .links {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 1.7rem;
+    }
+
+    .links a {
+        width: 17rem;
+        min-width: 0;
+        padding: 1.2rem 1.8rem;
+        border-radius: 12px;
+    }
+
+    .links i {
+        margin-right: 0.7rem;
+        font-size: 2.5rem;
+    }
+}
