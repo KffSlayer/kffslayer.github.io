@@ -36,6 +36,7 @@
     --icon-github: #ffffff;
     --icon-youtube: #ff5555;
     --icon-instagram: #e4405f;
+    --icon-spotify: #1DB954;
 
     /* Fontes */
     --font-logo: "OptimusPrinceps", serif;
@@ -344,6 +345,10 @@ main {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+}
+
+.fa-spotify {
+    color: var(--icon-spotify);
 }
 
 @media (max-width: 600px) {
